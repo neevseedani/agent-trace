@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>agent-trace</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">agent-trace</div>
+    <label class="picker">
+      Trace
+      <select id="trace-select"></select>
+    </label>
+    <div id="summary" class="summary"></div>
+  </header>
+
+  <main>
+    <section>
+      <h1>Timeline</h1>
+      <p class="hint">Critical path spans are outlined. Hover for details.</p>
+      <div id="timeline" class="chart"></div>
+    </section>
+    <section>
+      <h1>Flame graph</h1>
+      <p class="hint">Width is duration. Critical path outlined.</p>
+      <div id="flame" class="chart"></div>
+    </section>
+    <section>
+      <h1>Spans</h1>
+      <table id="span-table">
+        <thead>
+          <tr>
+            <th>name</th>
+            <th>kind</th>
+            <th>duration_ms</th>
+            <th>tokens in/out</th>
+            <th>cache read</th>
+            <th>cost_usd</th>
+            <th>critical</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
